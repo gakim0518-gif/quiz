@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나와 닮은 대숲 친구 찾기 · 울산광역시의회</title>
+<style>
+:root{--bg:#1a3ee0;--ink:#fff;--card:#fff;--cardink:#0b1f8f;--acc:#35d0ff;--accink:#06228a;--soft:#eaf0ff;--btn:#0b1f8f}
+body.bamboo{--bg:#f3efdc;--ink:#123a27;--card:#fff;--cardink:#123a27;--acc:#ffd24a;--accink:#123a27;--soft:#eaf4df;--btn:#123a27}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;line-height:1.5;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:480px;margin:0 auto;padding:22px 18px 40px}
+h1{font-size:30px;line-height:1.2;font-weight:900;letter-spacing:-1px}
+.kick{font-size:13px;font-weight:700;color:var(--acc);margin-bottom:6px}
+body.bamboo .kick{color:#1f7a4d}
+.sub{margin-top:8px;font-size:15px;opacity:.9}
+.hide{display:none!important}
+.homecard{display:block;width:100%;text-align:left;border:0;border-radius:16px;padding:16px 18px;margin-top:14px;background:var(--card);color:var(--cardink);font:inherit;cursor:pointer}
+.homecard b{display:block;font-size:19px;font-weight:900}
+.homecard span{font-size:13.5px;opacity:.8}
+.prog{height:8px;border-radius:8px;background:rgba(127,127,127,.25);overflow:hidden;margin:6px 0 14px}
+.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .25s}
+body.bamboo .prog i{background:#1f7a4d}
+.tag{display:inline-block;background:var(--acc);color:var(--accink);font-weight:900;font-size:12.5px;border-radius:20px;padding:2px 10px}
+.q{font-size:22px;font-weight:900;line-height:1.35;margin:12px 0 16px}
+.opt{display:block;width:100%;text-align:left;border:2px solid transparent;border-radius:14px;padding:13px 14px;margin-bottom:9px;background:var(--card);color:var(--cardink);font:inherit;font-size:15.5px;font-weight:600;cursor:pointer}
+body.bamboo .opt{border-color:#123a27}
+.opt:active{transform:scale(.99)}
+.opt .l{display:inline-block;width:24px;height:24px;border-radius:50%;background:var(--acc);color:var(--accink);font-weight:900;font-size:13px;text-align:center;line-height:24px;margin-right:8px}
+.back{background:none;border:0;color:inherit;font:inherit;font-size:14px;opacity:.8;margin-top:6px;cursor:pointer;text-decoration:underline}
+.res{background:var(--card);color:var(--cardink);border-radius:20px;padding:18px 16px;text-align:center}
+body.bamboo .res{border:2px solid #123a27}
+.res .small{font-size:13px;font-weight:700;opacity:.8}
+.res .nm{font-size:28px;font-weight:900;line-height:1.2;margin:2px 0}
+.res .role{font-size:15px;font-weight:700;color:var(--btn)}
+.res svg.wh{width:190px;height:auto;margin:6px auto}
+.why{background:var(--soft);border-radius:12px;padding:10px 12px;text-align:left;font-size:14.5px;margin-top:8px}
+.why b{display:block;font-size:13px;opacity:.75;margin-bottom:1px}
+.sum{margin-top:12px;text-align:left;font-size:15px;line-height:1.6}
+.bars{margin-top:12px;text-align:left}
+.bar{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:5px}
+.bar .n{width:78px;font-weight:700}
+.bar .t{flex:1;height:10px;background:var(--soft);border-radius:6px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--btn)}
+.bar .v{width:26px;text-align:right;font-weight:700}
+.pick{margin-top:10px;text-align:left;font-size:13.5px}
+.pick div{display:flex;gap:6px;margin-bottom:3px}
+.pick em{font-style:normal;background:var(--soft);border-radius:10px;padding:0 7px;font-weight:700;white-space:nowrap}
+.badge{display:inline-block;border-radius:20px;padding:1px 9px;font-size:12px;font-weight:700;margin:2px 3px 2px 0}
+.b-ok{background:#35d0ff;color:#06228a}.b-wait{background:#fff3c4;color:#6a5200}
+body.bamboo .b-ok{background:#6bbf59;color:#123a27}
+.agenda{background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:10px;text-align:left;font-size:14px}
+.btns{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.btn{border:0;border-radius:12px;padding:13px;font:inherit;font-size:15.5px;font-weight:900;cursor:pointer;background:var(--btn);color:#fff}
+.btn.alt{background:var(--acc);color:var(--accink)}
+.note{margin-top:14px;font-size:12px;opacity:.75;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="home" class="hide"></section>
+
+<section id="quiz" class="hide">
+  <div class="kick" id="qkick"></div>
+  <div class="prog"><i id="pbar"></i></div>
+  <span class="tag" id="qtag"></span>
+  <div class="q" id="qtext"></div>
+  <div id="opts"></div>
+  <button class="back" id="back">이전 문항</button>
+</section>
+
+<section id="result" class="hide"></section>
+
+<p class="note">답변은 저장되거나 전송되지 않아요.</p>
+</div>
+
+<script>
+/* ===== 설정 ===== */
+var MINUTES_URL = ""; // 울산시의회 전자회의록 주소를 넣으면 결과 화면에 버튼이 생겨요
+
+var VERSIONS = {
+  bamboo: {
+    title: "대숲 친구 찾기", kick: "울산광역시의회 성향 테스트 · 십리대숲 친구",
+    types: {
+      A:{name:"대나무",role:"조례 대나무",act:"조례 제정: 지역의 규칙을 만들고 고치고 없앱니다.",why:"곧게 뻗는 대나무라서, 울산의 곧은 기준을 세워요.",pick:"규칙부터 정하자",todo:"우리 동네 통학로 한 곳을 떠올려 보기",svg:`<svg viewBox="0 0 120 134" class="wh"><path d="M44 64C26 56 14 44 8 30C30 34 44 46 44 64Z" fill="#8fd16f" stroke="#123a27" stroke-width="2.2"/><path d="M76 38C94 32 106 20 112 6C92 12 78 24 76 38Z" fill="#8fd16f" stroke="#123a27" stroke-width="2.2"/><rect x="42" y="8" width="36" height="120" rx="8" fill="#6bbf59" stroke="#123a27" stroke-width="2.4"/><g fill="#3f8f3a" stroke="#123a27" stroke-width="2"><rect x="38" y="34" width="44" height="8" rx="4"/><rect x="38" y="82" width="44" height="8" rx="4"/><rect x="38" y="110" width="44" height="8" rx="4"/></g><circle cx="54" cy="58" r="4.6" fill="#fff" stroke="#123a27" stroke-width="1.5"/><circle cx="66" cy="58" r="4.6" fill="#fff" stroke="#123a27" stroke-width="1.5"/><circle cx="54.6" cy="58.4" r="2.2" fill="#123a27"/><circle cx="66.6" cy="58.4" r="2.2" fill="#123a27"/><path d="M54 68Q60 74 66 68" stroke="#123a27" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="49" cy="66" r="3" fill="#ff9fb0" opacity=".7"/><circle cx="71" cy="66" r="3" fill="#ff9fb0" opacity=".7"/></svg>`},
+      B:{name:"땅속뿌리",role:"예산 뿌리",act:"예산·결산: 예산안을 심의해 확정하고 결산을 승인합니다.",why:"땅속에서 서로 이어진 뿌리라서, 보이지 않는 살림을 이어 줘요.",pick:"비용부터 따져 보자",todo:"우리 동네에 쓰이면 좋을 예산 한 가지 생각해 보기",svg:`<svg viewBox="0 0 120 134" class="wh"><path d="M60 40C58 28 52 22 46 18M60 40C64 26 72 20 80 18" stroke="#3f8f3a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M26 100Q14 116 6 118M60 106Q62 122 56 130M94 100Q106 116 116 118" stroke="#8a6238" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="76" rx="42" ry="32" fill="#c79a66" stroke="#123a27" stroke-width="2.4"/><path d="M26 74h8M86 74h8" stroke="#8a6238" stroke-width="3"/><circle cx="48" cy="70" r="4.6" fill="#fff" stroke="#123a27" stroke-width="1.5"/><circle cx="72" cy="70" r="4.6" fill="#fff" stroke="#123a27" stroke-width="1.5"/><circle cx="48.6" cy="70.4" r="2.2" fill="#123a27"/><circle cx="72.6" cy="70.4" r="2.2" fill="#123a27"/><path d="M52 84Q60 90 68 84" stroke="#123a27" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="98" cy="30" r="14" fill="#ffd24a" stroke="#123a27" stroke-width="2"/><text x="98" y="36" font-size="16" font-weight="900" text-anchor="middle" fill="#123a27">₩</text></svg>`},
+      C:{name:"댓잎",role:"질문 댓잎",act:"시정 질문: 시장과 공무원에게 질문하고 답을 듣습니다.",why:"바람에 서로 스치며 소리 내는 잎이라서, 묻고 답하는 소리를 내요.",pick:"먼저 물어보자",todo:"궁금한 동네 일 하나를 누구 소관인지 찾아보기",svg:`<svg viewBox="0 0 120 134" class="wh"><path d="M60 124C14 108 2 60 28 30C52 48 62 84 60 124Z" fill="#8fd16f" stroke="#123a27" stroke-width="2.2"/><path d="M60 124C106 108 118 60 92 30C68 48 58 84 60 124Z" fill="#8fd16f" stroke="#123a27" stroke-width="2.2"/><path d="M60 126C26 108 26 50 60 10C94 50 94 108 60 126Z" fill="#6bbf59" stroke="#123a27" stroke-width="2.4"/><path d="M60 22V120" stroke="#3f8f3a" stroke-width="2"/><circle cx="50" cy="66" r="4.6" fill="#fff" stroke="#123a27" stroke-width="1.5"/><circle cx="70" cy="66" r="4.6" fill="#fff" stroke="#123a27" stroke-width="1.5"/><circle cx="50.6" cy="66.4" r="2.2" fill="#123a27"/><circle cx="70.6" cy="66.4" r="2.2" fill="#123a27"/><ellipse cx="60" cy="80" rx="4" ry="5" fill="#123a27"/><path d="M96 100q10-4 16 2M100 112q8-3 14 2" stroke="#123a27" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`},
+      D:{name:"떼까마귀",role:"감사 까마귀",act:"행정사무감사: 행정이 제대로 이뤄졌는지 매년 살핍니다.",why:"높은 곳에서 무리로 지켜보는 새라서, 약속이 지켜졌는지 확인해요.",pick:"약속이 지켜졌는지 확인하자",todo:"최근 약속된 동네 사업 하나의 진행 상태 찾아보기",svg:`<svg viewBox="0 0 120 134" class="wh"><path d="M44 112v14M64 112v14M38 128h12M58 128h12" stroke="#f2b134" stroke-width="3" stroke-linecap="round"/><ellipse cx="58" cy="84" rx="36" ry="30" fill="#2b2f3a" stroke="#123a27" stroke-width="2.4"/><path d="M70 74C94 76 102 92 98 108C84 104 72 96 70 74Z" fill="#3d4352" stroke="#123a27" stroke-width="2"/><circle cx="48" cy="50" r="24" fill="#2b2f3a" stroke="#123a27" stroke-width="2.4"/><path d="M26 50L6 58L26 64Z" fill="#f2b134" stroke="#123a27" stroke-width="2"/><circle cx="44" cy="46" r="6.4" fill="#fff"/><circle cx="43" cy="46" r="3" fill="#111"/><circle cx="104" cy="30" r="11" fill="#e8f7ff" stroke="#123a27" stroke-width="3"/><path d="M96 38L86 50" stroke="#123a27" stroke-width="4" stroke-linecap="round"/></svg>`},
+      E:{name:"죽순",role:"청원 죽순",act:"청원 처리: 주민의 청원을 받아 심사하고 처리합니다.",why:"땅을 뚫고 올라오는 새싹이라서, 시민의 작은 제안을 올려요.",pick:"의견을 모아 보자",todo:"이웃의 불편 한 가지를 시민 제안으로 적어 보기",svg:`<svg viewBox="0 0 120 134" class="wh"><path d="M60 12C74 40 86 72 86 106C86 122 74 128 60 128C46 128 34 122 34 106C34 72 46 40 60 12Z" fill="#ead9a4" stroke="#123a27" stroke-width="2.4"/><path d="M60 12C66 24 72 38 76 52C68 46 52 46 44 52C48 38 54 24 60 12Z" fill="#8fd16f" stroke="#123a27" stroke-width="2.2"/><path d="M36 92Q60 80 84 92M38 106Q60 96 82 106" stroke="#c9ae66" stroke-width="2.4" fill="none"/><circle cx="51" cy="78" r="4.6" fill="#fff" stroke="#123a27" stroke-width="1.5"/><circle cx="69" cy="78" r="4.6" fill="#fff" stroke="#123a27" stroke-width="1.5"/><circle cx="51.6" cy="78.4" r="2.2" fill="#123a27"/><circle cx="69.6" cy="78.4" r="2.2" fill="#123a27"/><path d="M54 88Q60 94 66 88" stroke="#123a27" stroke-width="2" fill="none" stroke-linecap="round"/><g transform="rotate(10 100 96)"><rect x="86" y="80" width="28" height="34" rx="3" fill="#fff" stroke="#123a27" stroke-width="2"/><path d="M91 90h18M91 97h18M91 104h12" stroke="#123a27" stroke-width="1.8"/></g></svg>`}
+    }
+  }
+};
+
+var QUESTIONS = [
+  {tag:"교통", q:"막차가 끊긴 밤, 집에 갈 방법이 없다. 나는?",
+   A:"이런 일이 없게 운행 기준부터 정해야 한다고 생각한다", B:"버스를 늘리면 비용이 얼마인지 따져 본다", C:"왜 끊겼는지 담당 기관에 먼저 묻는다", D:"원래 약속된 막차 시간이 지켜지는지 확인한다",
+   E:{bamboo:"같은 처지 사람들의 의견을 모아 건의한다"}},
+  {tag:"안전", q:"우리 동네 통학로가 위험해 보인다.",
+   A:"어린이 보호 규칙을 새로 만들자고 한다", B:"횡단보도 설치 예산이 어디서 나올지 찾아본다", C:"“왜 아직 없나요?” 하고 구청에 묻는다", D:"하겠다던 안전 점검이 실제로 됐는지 확인한다",
+   E:{bamboo:"이웃의 서명을 모아 건의한다"}},
+  {tag:"문화", q:"동네 도서관이 저녁 일찍 문을 닫는다.",
+   A:"운영 시간을 정하는 기준부터 바꾸자고 한다", B:"연장 운영에 드는 인건비를 계산해 본다", C:"연장 계획이 있는지 직접 문의한다", D:"연장하겠다던 발표가 지켜졌는지 확인한다",
+   E:{bamboo:"이용자 의견을 모아 연장을 요청한다"}},
+  {tag:"환경", q:"공원에 쓰레기가 계속 쌓인다.",
+   A:"배출 규칙을 강화하자고 한다", B:"청소 인력과 쓰레기통 비용을 따져 본다", C:"누가 관리하는지 담당 부서에 묻는다", D:"약속된 청소 횟수를 직접 세어 본다",
+   E:{bamboo:"주민의 불편 사례를 모아 건의한다"}},
+  {tag:"모임", q:"친구들과 의견이 갈릴 때, 내가 자주 하는 역할은?",
+   A:"“이렇게 정하자” 하고 규칙을 만든다", B:"한정된 시간과 돈을 어떻게 나눌지 정리한다", C:"돌아가며 “너는 어때?” 하고 묻는다", D:"지난번에 정한 걸 지켰는지 챙긴다",
+   E:{bamboo:"말 못 한 친구의 작은 의견을 먼저 꺼내 준다"}}
+];
+
+var KEYS = ["A","B","C","D","E"];
+var ver = "whale", idx = 0, answers = [];
+
+function $(id){ return document.getElementById(id); }
+function show(id){ ["home","quiz","result"].forEach(function(s){ $(s).classList.toggle("hide", s!==id); }); window.scrollTo(0,0); }
+
+function start(v){
+  ver = v; idx = 0; answers = [];
+  document.body.className = v === "bamboo" ? "bamboo" : "";
+  $("qkick").textContent = VERSIONS[v].kick;
+  show("quiz"); renderQ();
+}
+
+function renderQ(){
+  var Q = QUESTIONS[idx];
+  $("pbar").style.width = (idx/QUESTIONS.length*100) + "%";
+  $("qtag").textContent = "Q" + (idx+1) + " / " + QUESTIONS.length + " · " + Q.tag;
+  $("qtext").textContent = Q.q;
+  $("back").style.visibility = idx === 0 ? "hidden" : "visible";
+  var h = "";
+  KEYS.forEach(function(k){
+    var t = k === "E" ? Q.E[ver] : Q[k];
+    h += '<button class="opt" data-k="'+k+'"><span class="l">'+k+'</span>'+t+'</button>';
+  });
+  $("opts").innerHTML = h;
+}
+
+function pickOpt(k){
+  answers[idx] = k;
+  if (idx < QUESTIONS.length - 1){ idx++; renderQ(); }
+  else { $("pbar").style.width = "100%"; renderResult(); }
+}
+
+function renderResult(){
+  var V = VERSIONS[ver], T = V.types;
+  var score = {A:0,B:0,C:0,D:0,E:0};
+  answers.forEach(function(k){ score[k]++; });
+  var last = answers[answers.length-1];
+  var order = KEYS.slice().sort(function(a,b){
+    if (score[b] !== score[a]) return score[b]-score[a];
+    if (a === last) return -1; if (b === last) return 1;
+    return KEYS.indexOf(a)-KEYS.indexOf(b);
+  });
+  var main = order[0], sub = order[1];
+  var m = T[main];
+  var h = '<div class="res"><div class="small">나와 닮은 '+(ver==="whale"?"의정 고래":"대숲 친구")+'는</div>'
+        + m.svg
+        + '<div class="nm">'+m.name+' · '+m.role+'</div>'
+        + '<div class="why"><b>이 친구가 하는 의회 일</b>'+m.act+'</div>'
+        + '<div class="why"><b>왜 이 친구가 이 일을 할까?</b>'+m.why+'</div>'
+        + '<div class="sum">5가지 상황 중 <b>'+score[main]+'번</b> “'+m.pick+'”를 골랐어요. 그래서 <b>'+m.name+'</b>입니다.'
+        + (score[sub] > 0 ? '<br>보조 성향은 <b>'+T[sub].name+'</b>('+T[sub].role+')이에요. “'+T[sub].pick+'”를 '+score[sub]+'번 골랐어요.' : '')
+        + '</div>'
+        + '<div class="pick">'
+        + answers.map(function(k,i){ return '<div><em>Q'+(i+1)+' '+QUESTIONS[i].tag+'</em><span>'+T[k].pick+' → '+T[k].name+'</span></div>'; }).join("")
+        + '</div>'
+        + '<div class="bars">'
+        + KEYS.map(function(k){ return '<div class="bar"><span class="n">'+T[k].name+'</span><span class="t"><i style="width:'+(score[k]/5*100)+'%"></i></span><span class="v">'+score[k]+'</span></div>'; }).join("")
+        + '</div>';
+  if (main === "A"){
+    h += '<div class="agenda"><b>오늘의 안건</b><br>울산광역시 어린이안전에 관한 조례안<br>'
+       + '<span class="badge b-ok">상임위 통과(보도 확인)</span><span class="badge b-wait">본회의 의결 확인 필요</span><span class="badge b-wait">시행 확인 필요</span></div>';
+  }
+  h += '<div class="agenda"><b>오늘 해 볼 일</b><br>'+m.todo+'</div>';
+  h += '</div><div class="btns">';
+  if (MINUTES_URL) h += '<a class="btn alt" style="text-align:center;text-decoration:none" href="'+MINUTES_URL+'" target="_blank" rel="noopener">회의록 보러가기</a>';
+  h += '<button class="btn alt" id="copy">링크 복사해서 친구에게 공유</button>'
+     + '<button class="btn" id="retry">다시 하기</button>'
+     + '</div>';
+  $("result").innerHTML = h;
+  show("result");
+}
+
+document.addEventListener("click", function(e){
+  var t = e.target.closest("button"); if (!t) return;
+  if (t.classList.contains("homecard")) return start(t.getAttribute("data-v"));
+  if (t.classList.contains("opt")) return pickOpt(t.getAttribute("data-k"));
+  if (t.id === "back" && idx > 0){ idx--; renderQ(); return; }
+  if (t.id === "retry") return start(ver);
+  if (t.id === "other") return start(ver === "whale" ? "bamboo" : "whale");
+  if (t.id === "copy"){
+    var url = location.origin + location.pathname;
+    if (navigator.share){ navigator.share({title:"나와 닮은 "+(ver==="whale"?"의정 고래":"대숲 친구")+" 찾기", url:url}).catch(function(){}); }
+    else if (navigator.clipboard){ navigator.clipboard.writeText(url).then(function(){ t.textContent = "링크를 복사했어요"; }); }
+    else { t.textContent = url; }
+  }
+});
+
+start("bamboo");
+</script>
+</body>
+</html>
